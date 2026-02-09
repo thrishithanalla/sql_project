@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 style="margin-bottom: 2rem;">Welcome, {{ student.name }}</h1>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>{{ my_issues.count }}</h3>
+        <p>Active Issues</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ history.count }}</h3>
+        <p>Total Books Read</p>
+    </div>
+</div>
+
+<h2 style="margin-bottom: 1rem;">My Active Books</h2>
+<div class="table-container" style="margin-bottom: 2rem;">
+    <table>
+        <thead>
+            <tr>
+                <th>Book Title</th>
+                <th>Author</th>
+                <th>Issue Date</th>
+                <th>Due Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for issue in my_issues %}
+            <tr>
+                <td>{{ issue.book.title }}</td>
+                <td>{{ issue.book.author }}</td>
+                <td>{{ issue.issue_date }}</td>
+                <td>{{ issue.due_date }}</td>
+                <td>
+                    <span class="text-success">Issued</span>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="text-align: center; padding: 2rem;">No books currently issued.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<h2 style="margin-bottom: 1rem;">Borrowing History</h2>
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Book Title</th>
+                <th>Issue Date</th>
+                <th>Return Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for issue in history %}
+            <tr>
+                <td>{{ issue.book.title }}</td>
+                <td>{{ issue.issue_date }}</td>
+                <td>{{ issue.return_date }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" style="text-align: center; padding: 2rem;">No history available.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

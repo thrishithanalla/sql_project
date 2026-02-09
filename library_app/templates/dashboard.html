@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 style="margin-bottom: 2rem;">Dashboard</h1>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>{{ total_books }}</h3>
+        <p>Total Books</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ total_students }}</h3>
+        <p>Students Registered</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ issued_books }}</h3>
+        <p>Issued Books</p>
+    </div>
+    <div class="stat-card">
+        <h3 style="color: var(--danger-color);">{{ late_returns }}</h3>
+        <p>Late Returns</p>
+    </div>
+</div>
+
+<h2 style="margin-bottom: 1rem;">Most Borrowed Books</h2>
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Book Title</th>
+                <th>Times Borrowed</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in popular_books %}
+            <tr>
+                <td>{{ item.book__title }}</td>
+                <td>{{ item.count }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2" style="text-align: center; color: var(--text-secondary);">No data available</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

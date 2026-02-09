@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1>Students</h1>
+    <a href="{% url 'add_student' %}" class="btn"><i class="fas fa-plus"></i> Add Student</a>
+</div>
+
+<div style="margin-bottom: 2rem;">
+    <form method="get" style="display: flex; gap: 1rem;">
+        <input type="text" name="q" placeholder="Search by name or email..." class="form-control"
+            value="{{ request.GET.q }}">
+        <button type="submit" class="btn">Search</button>
+    </form>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Branch</th>
+                <th>Year</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.name }}</td>
+                <td>{{ student.branch }}</td>
+                <td>{{ student.year }}</td>
+                <td>{{ student.phone }}</td>
+                <td>{{ student.email }}</td>
+                <td style="display: flex; gap: 0.5rem;">
+                    <a href="{% url 'edit_student' student.pk %}" class="btn"
+                        style="padding: 0.5rem; background: var(--accent-color);"><i class="fas fa-edit"></i></a>
+                    <a href="{% url 'delete_student' student.pk %}" class="btn btn-danger" style="padding: 0.5rem;"
+                        onclick="return confirm('Are you sure?')"><i class="fas fa-trash"></i></a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" style="text-align: center; padding: 2rem;">No students found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

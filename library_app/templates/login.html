@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .auth-box input {
+        width: 100%;
+        padding: 0.75rem;
+        background: var(--bg-color);
+        border: 1px solid var(--border-color);
+        border-radius: 0.5rem;
+        color: var(--text-primary);
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .auth-box label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--text-secondary);
+    }
+</style>
+<div class="auth-container">
+    <div class="auth-box">
+        <h2 style="margin-bottom: 2rem; text-align: center; color: var(--accent-color);">Librarian Login</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Login</button>
+            <div style="margin-top: 1rem; text-align: center;">
+                <a href="{% url 'student_login' %}"
+                    style="color: var(--accent-color); text-decoration: none; font-size: 0.9rem;">Are you a Student?
+                    Login here</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

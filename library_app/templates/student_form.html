@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 style="margin-bottom: 2rem;">{{ title }}</h1>
+
+<div
+    style="background: var(--card-bg); padding: 2rem; border-radius: 1rem; border: 1px solid var(--border-color); max-width: 600px;">
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="form-group">
+            <label>{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+            <div style="color: var(--danger-color); font-size: 0.8rem; margin-top: 0.25rem;">
+                {{ field.errors }}
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+        <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+            <button type="submit" class="btn">Save</button>
+            <a href="{% url 'students' %}" class="btn"
+                style="background: transparent; border: 1px solid var(--text-secondary);">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

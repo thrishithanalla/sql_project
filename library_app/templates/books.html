@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1>Books</h1>
+    <a href="{% url 'add_book' %}" class="btn"><i class="fas fa-plus"></i> Add Book</a>
+</div>
+
+<div style="margin-bottom: 2rem;">
+    <form method="get" style="display: flex; gap: 1rem;">
+        <input type="text" name="q" placeholder="Search by title..." class="form-control" value="{{ request.GET.q }}">
+        <button type="submit" class="btn">Search</button>
+    </form>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Category</th>
+                <th>Total Qty</th>
+                <th>Available</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in books %}
+            <tr>
+                <td>{{ book.title }}</td>
+                <td>{{ book.author }}</td>
+                <td>{{ book.category }}</td>
+                <td>{{ book.quantity }}</td>
+                <td>
+                    <span class="{% if book.available_quantity > 0 %}text-success{% else %}text-danger{% endif %}">
+                        {{ book.available_quantity }}
+                    </span>
+                </td>
+                <td style="display: flex; gap: 0.5rem;">
+                    <a href="{% url 'edit_book' book.pk %}" class="btn"
+                        style="padding: 0.5rem; background: var(--accent-color);"><i class="fas fa-edit"></i></a>
+                    <a href="{% url 'delete_book' book.pk %}" class="btn btn-danger" style="padding: 0.5rem;"
+                        onclick="return confirm('Are you sure?')"><i class="fas fa-trash"></i></a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" style="text-align: center; padding: 2rem;">No books found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 style="margin-bottom: 2rem;">Active Issues</h1>
+<p style="margin-bottom: 2rem; color: var(--text-secondary);">This list is retrieved dynamically from the
+    <code>active_issues</code> SQL View.</p>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Book</th>
+                <th>Issue Date</th>
+                <th>Due Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for issue in issues %}
+            <tr>
+                <td>{{ issue.student_name }}</td>
+                <td>{{ issue.book_title }}</td>
+                <td>{{ issue.issue_date }}</td>
+                <td>
+                    {% if issue.due_date < convert_to_date_or_something %} <!-- We could use a template tag to compare
+                        dates for color coding -->
+                        {{ issue.due_date }}
+                        {% else %}
+                        {{ issue.due_date }}
+                        {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'return_book' issue.id %}" class="btn"
+                        style="padding: 0.5rem; background: var(--success-color);">Return</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="text-align: center; padding: 2rem;">No active issues.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
